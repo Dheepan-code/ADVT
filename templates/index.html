@@ -1,0 +1,157 @@
+{% extends "base.html" %}
+
+{% block title %}Home | Student Mental Wellness & Lifestyle Analytics Dashboard{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container-fluid px-lg-5 text-center">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="hero-badge mb-3">
+                    <i class="bi bi-stars"></i> ADVT Phase 1 (40% Prototype Foundation)
+                </div>
+                <h1 class="display-4 fw-bold text-dark mb-3">
+                    Student Mental Wellness & <span class="text-primary">Lifestyle Analytics</span> Dashboard
+                </h1>
+                <p class="lead text-muted mb-4 mx-auto" style="max-width: 820px;">
+                    The system collects student lifestyle and wellness information and transforms the data into meaningful interactive visualizations and analytical insights.
+                </p>
+
+                <!-- Quick Action Buttons -->
+                <div class="d-flex flex-wrap justify-content-center gap-3 mb-4">
+                    {% if not is_logged_in %}
+                    <a href="{{ url_for('auth.register') }}" class="btn btn-lg btn-primary-custom" id="hero-btn-register">
+                        <i class="bi bi-person-plus-fill me-2"></i> Register as Student
+                    </a>
+                    <a href="{{ url_for('auth.login') }}" class="btn btn-lg btn-secondary-custom" id="hero-btn-login">
+                        <i class="bi bi-box-arrow-in-right me-2"></i> Sign In to Demo
+                    </a>
+                    {% else %}
+                        {% if is_admin %}
+                        <a href="{{ url_for('admin.group_dashboard') }}" class="btn btn-lg btn-primary-custom" id="hero-btn-admin-dash">
+                            <i class="bi bi-speedometer2 me-2"></i> Open Group Dashboard
+                        </a>
+                        <a href="{{ url_for('admin.upload') }}" class="btn btn-lg btn-secondary-custom" id="hero-btn-admin-upload">
+                            <i class="bi bi-cloud-arrow-up-fill me-2"></i> Manage CSV Uploads
+                        </a>
+                        {% else %}
+                        <a href="{{ url_for('personal.survey') }}" class="btn btn-lg btn-primary-custom" id="hero-btn-survey">
+                            <i class="bi bi-clipboard2-pulse me-2"></i> Fill Wellness Survey
+                        </a>
+                        <a href="{{ url_for('personal.dashboard') }}" class="btn btn-lg btn-secondary-custom" id="hero-btn-personal">
+                            <i class="bi bi-bar-chart-fill me-2"></i> View My Dashboard
+                        </a>
+                        {% endif %}
+                    {% endif %}
+                </div>
+
+                <!-- Demo Credentials Helper Callout -->
+                <div class="glass-card p-3 d-inline-block text-start shadow-sm mx-auto">
+                    <div class="d-flex align-items-center gap-3">
+                        <span class="badge bg-primary px-2 py-1"><i class="bi bi-key-fill me-1"></i> Demo Credentials</span>
+                        <div class="small">
+                            <strong>Admin Account:</strong> <code>admin@university.edu</code> | Password: <code>admin123</code>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 3 Core Pillars Section -->
+<section class="py-5">
+    <div class="container-fluid px-lg-5">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold text-dark">Core Architecture & Capabilities</h2>
+            <p class="text-muted">Explore the three fundamental modules implemented for the first project review</p>
+        </div>
+
+        <div class="row g-4 justify-content-center">
+            <!-- Pillar 1: Personal Analytics -->
+            <div class="col-md-6 col-lg-4">
+                <div class="pillar-card shadow-sm">
+                    <div class="pillar-icon indigo">
+                        <i class="bi bi-person-bounding-box"></i>
+                    </div>
+                    <h4 class="fw-bold text-dark mb-2">Personal Analytics</h4>
+                    <p class="text-muted mb-4">
+                        Track your own wellness and lifestyle habits. Submit wellness metrics and monitor your personalized balance scores in real-time.
+                    </p>
+                    <ul class="list-unstyled text-muted small mb-4">
+                        <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> Individual Lifestyle KPI Cards</li>
+                        <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> Lifestyle Balance Bar vs Recommended</li>
+                        <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> 6-Dimension Wellness Radar Chart</li>
+                        <li><i class="bi bi-check-circle-fill text-success me-2"></i> Longitudinal Survey History Trend</li>
+                    </ul>
+                    <a href="{{ url_for('personal.survey' if is_logged_in and not is_admin else 'auth.login') }}" class="btn btn-sm btn-outline-primary w-100 fw-semibold">
+                        Launch Personal Module <i class="bi bi-arrow-right ms-1"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Pillar 2: Group Analytics -->
+            <div class="col-md-6 col-lg-4">
+                <div class="pillar-card shadow-sm">
+                    <div class="pillar-icon cyan">
+                        <i class="bi bi-diagram-3-fill"></i>
+                    </div>
+                    <h4 class="fw-bold text-dark mb-2">Group Analytics</h4>
+                    <p class="text-muted mb-4">
+                        Analyze multiple student responses from CSV data. Built-in Pandas cleaning detects missing values, invalid ranges, and anomalies.
+                    </p>
+                    <ul class="list-unstyled text-muted small mb-4">
+                        <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> Dynamic Cohort Statistics (Mean, Medians)</li>
+                        <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> Sleep Distribution Frequency Histogram</li>
+                        <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> Stress Comparison by Academic Year</li>
+                        <li><i class="bi bi-check-circle-fill text-success me-2"></i> 1-Click Synthetic Sample Dataset (250 rows)</li>
+                    </ul>
+                    <a href="{{ url_for('admin.upload' if is_admin else 'auth.login') }}" class="btn btn-sm btn-outline-info w-100 fw-semibold">
+                        Launch Group Module <i class="bi bi-arrow-right ms-1"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Pillar 3: Interactive Visualization -->
+            <div class="col-md-6 col-lg-4">
+                <div class="pillar-card shadow-sm">
+                    <div class="pillar-icon purple">
+                        <i class="bi bi-sliders2"></i>
+                    </div>
+                    <h4 class="fw-bold text-dark mb-2">Interactive Visualization</h4>
+                    <p class="text-muted mb-4">
+                        Explore complex patterns using reactive Plotly.js charts, real-time slice-and-dice filters, and Pearson correlation matrices.
+                    </p>
+                    <ul class="list-unstyled text-muted small mb-4">
+                        <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> Real-time Gender & Academic Year Slicing</li>
+                        <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> Study Hours vs GPA Scatter + Trendline</li>
+                        <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> Multi-attribute Correlation Heatmap</li>
+                        <li><i class="bi bi-check-circle-fill text-success me-2"></i> Zero Full-page Reloads via AJAX APIs</li>
+                    </ul>
+                    <a href="{{ url_for('admin.group_dashboard' if is_admin else 'auth.login') }}" class="btn btn-sm btn-outline-dark w-100 fw-semibold">
+                        Explore Visualizations <i class="bi bi-arrow-right ms-1"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Review Scope Badge / Academic Notice -->
+<section class="py-4 bg-light border-top">
+    <div class="container-fluid px-lg-5">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <h5 class="fw-bold mb-1"><i class="bi bi-mortarboard-fill text-primary me-2"></i> First Faculty Project Review (40% Deliverable)</h5>
+                <p class="text-muted mb-0 small">
+                    This implementation includes authentication, relational DB storage, survey ingestion, Pandas data cleaning, group aggregations, and responsive Plotly.js charts.
+                </p>
+            </div>
+            <div class="col-md-4 text-md-end mt-3 mt-md-0">
+                <span class="badge bg-success py-2 px-3"><i class="bi bi-check2-all me-1"></i> Phase 1 Verified & Functional</span>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

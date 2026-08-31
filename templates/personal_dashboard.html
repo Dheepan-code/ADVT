@@ -1,0 +1,199 @@
+{% extends "base.html" %}
+
+{% block title %}Personal Dashboard | Student Mental Wellness{% endblock %}
+
+{% block content %}
+<div class="container-fluid px-lg-5 py-4">
+    <!-- Header Banner -->
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4 pb-2 border-bottom">
+        <div>
+            <div class="d-flex align-items-center gap-2 mb-1">
+                <span class="badge bg-primary px-2 py-1">Personal Student Portal</span>
+                <span class="text-muted small">Updated: {{ record.survey_date if record else 'Not yet submitted' }}</span>
+            </div>
+            <h2 class="fw-bold text-dark mb-0">Welcome, {{ user.name if user else current_user_name }}</h2>
+            <p class="text-muted small mb-0">
+                <i class="bi bi-mortarboard me-1"></i> {{ user.department or 'Department' }} &bull; {{ user.academic_year or 'Student' }}
+            </p>
+        </div>
+
+        <div class="d-flex gap-2">
+            <a href="{{ url_for('personal.survey') }}" class="btn btn-primary-custom" id="btn-update-survey">
+                <i class="bi bi-pencil-square me-1"></i> {% if record %}Update Survey{% else %}Take Wellness Survey{% endif %}
+            </a>
+        </div>
+    </div>
+
+    {% if not record %}
+    <!-- Empty State Prompt -->
+    <div class="row justify-content-center py-5">
+        <div class="col-md-7 text-center">
+            <div class="custom-card p-5 shadow-sm">
+                <div class="pillar-icon indigo mx-auto mb-3">
+                    <i class="bi bi-clipboard-data"></i>
+                </div>
+                <h3 class="fw-bold text-dark mb-2">No Wellness Data Recorded Yet</h3>
+                <p class="text-muted mb-4">
+                    Complete your first lifestyle and wellness survey to generate your personalized balance score, 6-dimension radar profile, and trend history.
+                </p>
+                <a href="{{ url_for('personal.survey') }}" class="btn btn-lg btn-primary-custom px-4">
+                    <i class="bi bi-clipboard2-pulse me-2"></i> Fill Your Wellness Survey
+                </a>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <!-- 6 Personal KPI Cards -->
+    <div class="row g-3 mb-4">
+        <!-- KPI 1: Sleep -->
+        <div class="col-6 col-md-4 col-xl-2">
+            <div class="kpi-card h-100">
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                    <span class="kpi-label">Sleep</span>
+                    <div class="kpi-icon-bubble bg-primary-subtle text-primary">
+                        <i class="bi bi-moon-stars-fill"></i>
+                    </div>
+                </div>
+                <div class="kpi-value text-primary">{{ record.sleep_hours }}<span class="fs-6 fw-normal text-muted">h</span></div>
+                <div class="text-muted small mt-1">{% if record.sleep_hours >= 7 %}Optimal duration{% else %}Below benchmark{% endif %}</div>
+            </div>
+        </div>
+
+        <!-- KPI 2: Study -->
+        <div class="col-6 col-md-4 col-xl-2">
+            <div class="kpi-card h-100">
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                    <span class="kpi-label">Study Time</span>
+                    <div class="kpi-icon-bubble bg-info-subtle text-info">
+                        <i class="bi bi-book-fill"></i>
+                    </div>
+                </div>
+                <div class="kpi-value text-dark">{{ record.study_hours }}<span class="fs-6 fw-normal text-muted">h</span></div>
+                <div class="text-muted small mt-1">Daily academic focus</div>
+            </div>
+        </div>
+
+        <!-- KPI 3: Screen Time -->
+        <div class="col-6 col-md-4 col-xl-2">
+            <div class="kpi-card h-100">
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                    <span class="kpi-label">Screen Time</span>
+                    <div class="kpi-icon-bubble bg-warning-subtle text-warning">
+                        <i class="bi bi-display"></i>
+                    </div>
+                </div>
+                <div class="kpi-value text-dark">{{ record.screen_time }}<span class="fs-6 fw-normal text-muted">h</span></div>
+                <div class="text-muted small mt-1">Total device usage</div>
+            </div>
+        </div>
+
+        <!-- KPI 4: Exercise -->
+        <div class="col-6 col-md-4 col-xl-2">
+            <div class="kpi-card h-100">
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                    <span class="kpi-label">Exercise</span>
+                    <div class="kpi-icon-bubble bg-success-subtle text-success">
+                        <i class="bi bi-activity"></i>
+                    </div>
+                </div>
+                <div class="kpi-value text-success">{{ record.exercise_days }}<span class="fs-6 fw-normal text-muted">d</span></div>
+                <div class="text-muted small mt-1">Days active per week</div>
+            </div>
+        </div>
+
+        <!-- KPI 5: Stress & Mood -->
+        <div class="col-6 col-md-4 col-xl-2">
+            <div class="kpi-card h-100">
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                    <span class="kpi-label">Stress Level</span>
+                    <div class="kpi-icon-bubble bg-danger-subtle text-danger">
+                        <i class="bi bi-lightning-charge-fill"></i>
+                    </div>
+                </div>
+                <div class="kpi-value {% if record.stress_level > 6 %}text-danger{% elif record.stress_level > 3 %}text-warning{% else %}text-success{% endif %}">
+                    {{ record.stress_level }}<span class="fs-6 fw-normal text-muted">/10</span>
+                </div>
+                <div class="text-muted small mt-1">Mood: <strong class="text-dark">{{ record.mood }}</strong></div>
+            </div>
+        </div>
+
+        <!-- KPI 6: Academic Performance -->
+        <div class="col-6 col-md-4 col-xl-2">
+            <div class="kpi-card h-100">
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                    <span class="kpi-label">GPA & Attd.</span>
+                    <div class="kpi-icon-bubble bg-secondary-subtle text-dark">
+                        <i class="bi bi-award-fill"></i>
+                    </div>
+                </div>
+                <div class="kpi-value text-dark">{{ record.academic_performance }}</div>
+                <div class="text-muted small mt-1">Attendance: {{ record.attendance }}%</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Interactive Plotly Visualizations -->
+    <div class="row g-4 mb-4">
+        <!-- Chart 1: Lifestyle Habits vs Recommended -->
+        <div class="col-lg-6">
+            <div class="custom-card p-3 p-md-4 h-100">
+                <div class="chart-header">
+                    <div>
+                        <h5 class="fw-bold text-dark mb-0">Lifestyle Balance vs Recommended Benchmark</h5>
+                        <span class="text-muted small">Comparing your daily habits with healthy collegiate guidelines</span>
+                    </div>
+                    <span class="badge bg-light text-primary border">Bar Chart</span>
+                </div>
+                <div id="personal-lifestyle-chart" class="chart-container">
+                    <div class="d-flex align-items-center justify-content-center h-100 text-muted">
+                        <div class="spinner-border spinner-border-sm text-primary me-2" role="status"></div> Loading Lifestyle Chart...
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chart 2: 6-Dimension Wellness Radar -->
+        <div class="col-lg-6">
+            <div class="custom-card p-3 p-md-4 h-100">
+                <div class="chart-header">
+                    <div>
+                        <h5 class="fw-bold text-dark mb-0">Personal Wellness Index Profile</h5>
+                        <span class="text-muted small">Multi-dimensional wellness balance on a normalized 0-10 index</span>
+                    </div>
+                    <span class="badge bg-light text-primary border">Radar Chart</span>
+                </div>
+                <div id="personal-radar-chart" class="chart-container">
+                    <div class="d-flex align-items-center justify-content-center h-100 text-muted">
+                        <div class="spinner-border spinner-border-sm text-primary me-2" role="status"></div> Loading Radar Profile...
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chart 3: Historical Trend -->
+        <div class="col-12">
+            <div class="custom-card p-3 p-md-4">
+                <div class="chart-header">
+                    <div>
+                        <h5 class="fw-bold text-dark mb-0">Longitudinal Wellness History & Trends</h5>
+                        <span class="text-muted small">Tracking your stress level, sleep duration, and GPA across repeated surveys</span>
+                    </div>
+                    <span class="badge bg-light text-primary border">Timeline Chart</span>
+                </div>
+                <div id="personal-history-chart" class="chart-container">
+                    <div class="d-flex align-items-center justify-content-center h-100 text-muted">
+                        <div class="spinner-border spinner-border-sm text-primary me-2" role="status"></div> Loading Historical Trends...
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block extra_js %}
+{% if record %}
+<script src="{{ url_for('static', filename='js/personal.js') }}"></script>
+{% endif %}
+{% endblock %}

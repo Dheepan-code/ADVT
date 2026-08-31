@@ -1,0 +1,240 @@
+{% extends "base.html" %}
+
+{% block title %}Group Analytics Dashboard | Student Mental Wellness{% endblock %}
+
+{% block content %}
+<div class="container-fluid px-lg-5 py-4">
+    <!-- Header -->
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4 pb-2 border-bottom">
+        <div>
+            <div class="d-flex align-items-center gap-2 mb-1">
+                <span class="badge bg-danger px-2 py-1">Faculty & Admin Portal</span>
+                <span class="badge bg-light text-dark border"><i class="bi bi-file-earmark-text me-1"></i> {{ filename }}</span>
+            </div>
+            <h2 class="fw-bold text-dark mb-0">Cohort Group Analytics & Lifestyle Patterns</h2>
+            <p class="text-muted small mb-0">Interactive population-level exploration of student wellness, lifestyle habits, and academic correlations.</p>
+        </div>
+
+        <div class="d-flex gap-2">
+            <a href="{{ url_for('admin.upload') }}" class="btn btn-secondary-custom" id="btn-manage-csv">
+                <i class="bi bi-cloud-arrow-up me-1"></i> Manage / Change CSV Data
+            </a>
+        </div>
+    </div>
+
+    <!-- Filter Control Bar -->
+    <div class="custom-card p-3 p-md-4 mb-4 shadow-sm bg-white">
+        <div class="row g-3 align-items-center">
+            <div class="col-md-3">
+                <div class="d-flex align-items-center gap-2">
+                    <div class="pillar-icon cyan m-0" style="width: 36px; height: 36px; font-size: 1.1rem;">
+                        <i class="bi bi-funnel-fill"></i>
+                    </div>
+                    <div>
+                        <strong class="text-dark d-block lh-1">Dynamic Slicers</strong>
+                        <span class="text-muted" style="font-size: 0.75rem;">Real-time AJAX filter</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gender Slicer -->
+            <div class="col-6 col-md-3">
+                <label for="filter-gender" class="form-label fw-semibold small mb-1">Gender</label>
+                <select class="form-select form-select-sm" id="filter-gender" onchange="applyGroupFilters()">
+                    <option value="All">All Genders</option>
+                    {% for g in gender_options %}
+                    <option value="{{ g }}">{{ g }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <!-- Academic Year Slicer -->
+            <div class="col-6 col-md-3">
+                <label for="filter-year" class="form-label fw-semibold small mb-1">Academic Year</label>
+                <select class="form-select form-select-sm" id="filter-year" onchange="applyGroupFilters()">
+                    <option value="All">All Academic Years</option>
+                    {% for y in year_options %}
+                    <option value="{{ y }}">{{ y }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <!-- Reset Button & Status -->
+            <div class="col-md-3 text-md-end mt-3 mt-md-auto">
+                <button class="btn btn-sm btn-outline-secondary me-2" onclick="resetFilters()" id="btn-reset-filters">
+                    <i class="bi bi-arrow-counterclockwise me-1"></i> Reset
+                </button>
+                <span class="badge bg-primary-subtle text-primary p-2" id="filter-status-badge">
+                    <span id="stat-filtered-count">{{ kpis.total_students }}</span> / {{ kpis.total_students }} Students
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6 Dynamic Group KPI Cards -->
+    <div class="row g-3 mb-4" id="group-kpi-container">
+        <!-- KPI 1: Total Cohort -->
+        <div class="col-6 col-md-4 col-xl-2">
+            <div class="kpi-card h-100">
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                    <span class="kpi-label">Sample Size</span>
+                    <div class="kpi-icon-bubble bg-primary-subtle text-primary">
+                        <i class="bi bi-people-fill"></i>
+                    </div>
+                </div>
+                <div class="kpi-value text-primary" id="kpi-total">{{ kpis.total_students }}</div>
+                <div class="text-muted small mt-1">Students analyzed</div>
+            </div>
+        </div>
+
+        <!-- KPI 2: Average Sleep -->
+        <div class="col-6 col-md-4 col-xl-2">
+            <div class="kpi-card h-100">
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                    <span class="kpi-label">Avg Sleep</span>
+                    <div class="kpi-icon-bubble bg-info-subtle text-info">
+                        <i class="bi bi-moon-stars-fill"></i>
+                    </div>
+                </div>
+                <div class="kpi-value text-dark" id="kpi-sleep">{{ kpis.avg_sleep }}<span class="fs-6 fw-normal text-muted">h</span></div>
+                <div class="text-muted small mt-1">Daily average</div>
+            </div>
+        </div>
+
+        <!-- KPI 3: Average Stress -->
+        <div class="col-6 col-md-4 col-xl-2">
+            <div class="kpi-card h-100">
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                    <span class="kpi-label">Avg Stress</span>
+                    <div class="kpi-icon-bubble bg-danger-subtle text-danger">
+                        <i class="bi bi-lightning-charge-fill"></i>
+                    </div>
+                </div>
+                <div class="kpi-value text-danger" id="kpi-stress">{{ kpis.avg_stress }}<span class="fs-6 fw-normal text-muted">/10</span></div>
+                <div class="text-muted small mt-1">Self-rated scale</div>
+            </div>
+        </div>
+
+        <!-- KPI 4: Average Study -->
+        <div class="col-6 col-md-4 col-xl-2">
+            <div class="kpi-card h-100">
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                    <span class="kpi-label">Avg Study</span>
+                    <div class="kpi-icon-bubble bg-secondary-subtle text-dark">
+                        <i class="bi bi-book-fill"></i>
+                    </div>
+                </div>
+                <div class="kpi-value text-dark" id="kpi-study">{{ kpis.avg_study }}<span class="fs-6 fw-normal text-muted">h</span></div>
+                <div class="text-muted small mt-1">Daily hours</div>
+            </div>
+        </div>
+
+        <!-- KPI 5: Average Screen Time -->
+        <div class="col-6 col-md-4 col-xl-2">
+            <div class="kpi-card h-100">
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                    <span class="kpi-label">Avg Screen</span>
+                    <div class="kpi-icon-bubble bg-warning-subtle text-warning">
+                        <i class="bi bi-display"></i>
+                    </div>
+                </div>
+                <div class="kpi-value text-dark" id="kpi-screen">{{ kpis.avg_screen_time }}<span class="fs-6 fw-normal text-muted">h</span></div>
+                <div class="text-muted small mt-1">Daily usage</div>
+            </div>
+        </div>
+
+        <!-- KPI 6: Average GPA -->
+        <div class="col-6 col-md-4 col-xl-2">
+            <div class="kpi-card h-100">
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                    <span class="kpi-label">Avg GPA</span>
+                    <div class="kpi-icon-bubble bg-success-subtle text-success">
+                        <i class="bi bi-award-fill"></i>
+                    </div>
+                </div>
+                <div class="kpi-value text-success" id="kpi-gpa">{{ kpis.avg_gpa }}</div>
+                <div class="text-muted small mt-1">Attd: <span id="kpi-attd">{{ kpis.avg_attendance }}</span>%</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4 Interactive Plotly Charts Grid -->
+    <div class="row g-4 mb-4">
+        <!-- Chart 1: Sleep Hours Histogram -->
+        <div class="col-lg-6">
+            <div class="custom-card p-3 p-md-4 h-100">
+                <div class="chart-header">
+                    <div>
+                        <h5 class="fw-bold text-dark mb-0">1. Sleep Hours Distribution</h5>
+                        <span class="text-muted small">Distribution curve & frequency across cohort sleep habits</span>
+                    </div>
+                    <span class="badge bg-light text-primary border">Histogram</span>
+                </div>
+                <div id="group-sleep-histogram" class="chart-container">
+                    <div class="d-flex align-items-center justify-content-center h-100 text-muted">
+                        <div class="spinner-border spinner-border-sm text-primary me-2" role="status"></div> Loading Sleep Histogram...
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chart 2: Average Stress by Academic Year -->
+        <div class="col-lg-6">
+            <div class="custom-card p-3 p-md-4 h-100">
+                <div class="chart-header">
+                    <div>
+                        <h5 class="fw-bold text-dark mb-0">2. Average Stress Level by Academic Year</h5>
+                        <span class="text-muted small">Comparing stress trends across collegiate seniority</span>
+                    </div>
+                    <span class="badge bg-light text-primary border">Bar Chart</span>
+                </div>
+                <div id="group-stress-bar" class="chart-container">
+                    <div class="d-flex align-items-center justify-content-center h-100 text-muted">
+                        <div class="spinner-border spinner-border-sm text-primary me-2" role="status"></div> Loading Stress Bar Chart...
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chart 3: Study Hours vs Academic Performance (GPA) Scatter -->
+        <div class="col-lg-6">
+            <div class="custom-card p-3 p-md-4 h-100">
+                <div class="chart-header">
+                    <div>
+                        <h5 class="fw-bold text-dark mb-0">3. Study Hours vs GPA Correlation</h5>
+                        <span class="text-muted small">Individual student scatter plot with linear trendline regression</span>
+                    </div>
+                    <span class="badge bg-light text-primary border" id="scatter-r-badge">Scatter Plot</span>
+                </div>
+                <div id="group-study-gpa-scatter" class="chart-container">
+                    <div class="d-flex align-items-center justify-content-center h-100 text-muted">
+                        <div class="spinner-border spinner-border-sm text-primary me-2" role="status"></div> Loading Scatter Plot...
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chart 4: Lifestyle & Academic Correlation Heatmap -->
+        <div class="col-lg-6">
+            <div class="custom-card p-3 p-md-4 h-100">
+                <div class="chart-header">
+                    <div>
+                        <h5 class="fw-bold text-dark mb-0">4. Lifestyle & Wellness Correlation Matrix</h5>
+                        <span class="text-muted small">Pearson correlation coefficient matrix across all numeric attributes</span>
+                    </div>
+                    <span class="badge bg-light text-primary border">Heatmap</span>
+                </div>
+                <div id="group-correlation-heatmap" class="chart-container">
+                    <div class="d-flex align-items-center justify-content-center h-100 text-muted">
+                        <div class="spinner-border spinner-border-sm text-primary me-2" role="status"></div> Loading Heatmap...
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/group.js') }}"></script>
+{% endblock %}

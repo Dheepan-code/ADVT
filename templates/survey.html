@@ -1,0 +1,216 @@
+{% extends "base.html" %}
+
+{% block title %}My Wellness Survey | Student Mental Wellness Dashboard{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-9">
+            <div class="custom-card p-4 p-md-5 shadow-sm">
+                <!-- Header -->
+                <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 border-bottom pb-3 mb-4">
+                    <div>
+                        <span class="badge bg-primary-subtle text-primary fw-semibold px-3 py-1 mb-2">Student Self-Report</span>
+                        <h2 class="fw-bold text-dark mb-1">My Wellness & Lifestyle Survey</h2>
+                        <p class="text-muted small mb-0">Record your current daily routines, emotional state, and academic engagement.</p>
+                    </div>
+                    <div class="text-md-end">
+                        <div class="text-muted small">Logged in as</div>
+                        <span class="fw-bold text-dark">{{ user.name if user else current_user_name }}</span>
+                    </div>
+                </div>
+
+                <form method="POST" action="{{ url_for('personal.survey') }}" id="survey-form">
+                    <!-- Section 1: Demographics & Context -->
+                    <div class="mb-4">
+                        <h5 class="fw-bold text-primary mb-3"><i class="bi bi-person-lines-fill me-2"></i> 1. Demographics & Date</h5>
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <label for="age" class="form-label fw-semibold small">Age (Years)</label>
+                                <input type="number" class="form-control" id="age" name="age" min="17" max="40" value="{{ record.age if record else 20 }}" required>
+                            </div>
+                            <div class="col-md-4">
+                                <label for="gender" class="form-label fw-semibold small">Gender</label>
+                                <select class="form-select" id="gender" name="gender" required>
+                                    <option value="Female" {% if record and record.gender == 'Female' %}selected{% endif %}>Female</option>
+                                    <option value="Male" {% if record and record.gender == 'Male' %}selected{% endif %}>Male</option>
+                                    <option value="Non-Binary" {% if record and record.gender == 'Non-Binary' %}selected{% endif %}>Non-Binary</option>
+                                    <option value="Prefer not to say" {% if record and record.gender == 'Prefer not to say' %}selected{% endif %}>Prefer not to say</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label for="survey_date" class="form-label fw-semibold small">Survey Date</label>
+                                <input type="date" class="form-control" id="survey_date" name="survey_date" value="{{ today }}" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section 2: Daily Lifestyle Metrics -->
+                    <div class="mb-4 pt-3 border-top">
+                        <h5 class="fw-bold text-primary mb-3"><i class="bi bi-clock-history me-2"></i> 2. Daily Habits & Lifestyle</h5>
+                        <div class="row g-4">
+                            <!-- Sleep Hours Slider -->
+                            <div class="col-md-6">
+                                <div class="p-3 bg-light rounded-3 border">
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <label for="sleep_hours" class="form-label fw-semibold mb-0 small"><i class="bi bi-moon-stars-fill text-indigo me-1"></i> Sleep Duration (Hours/Day)</label>
+                                        <span class="badge bg-primary fs-6" id="sleep_val">{{ record.sleep_hours if record else 7.5 }} hrs</span>
+                                    </div>
+                                    <input type="range" class="form-range" id="sleep_hours" name="sleep_hours" min="0" max="14" step="0.5" value="{{ record.sleep_hours if record else 7.5 }}" oninput="updateRange('sleep_hours', 'sleep_val', ' hrs')">
+                                    <div class="d-flex justify-content-between text-muted" style="font-size: 0.75rem;">
+                                        <span>0 hrs</span>
+                                        <span>Recommended: 7-9 hrs</span>
+                                        <span>14 hrs</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Study Hours Slider -->
+                            <div class="col-md-6">
+                                <div class="p-3 bg-light rounded-3 border">
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <label for="study_hours" class="form-label fw-semibold mb-0 small"><i class="bi bi-book-fill text-info me-1"></i> Study Time (Hours/Day)</label>
+                                        <span class="badge bg-info text-dark fs-6" id="study_val">{{ record.study_hours if record else 5.0 }} hrs</span>
+                                    </div>
+                                    <input type="range" class="form-range" id="study_hours" name="study_hours" min="0" max="16" step="0.5" value="{{ record.study_hours if record else 5.0 }}" oninput="updateRange('study_hours', 'study_val', ' hrs')">
+                                    <div class="d-flex justify-content-between text-muted" style="font-size: 0.75rem;">
+                                        <span>0 hrs</span>
+                                        <span>Typical: 4-6 hrs</span>
+                                        <span>16 hrs</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Screen Time Slider -->
+                            <div class="col-md-6">
+                                <div class="p-3 bg-light rounded-3 border">
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <label for="screen_time" class="form-label fw-semibold mb-0 small"><i class="bi bi-display text-warning me-1"></i> Screen Time (Hours/Day)</label>
+                                        <span class="badge bg-warning text-dark fs-6" id="screen_val">{{ record.screen_time if record else 5.5 }} hrs</span>
+                                    </div>
+                                    <input type="range" class="form-range" id="screen_time" name="screen_time" min="0" max="18" step="0.5" value="{{ record.screen_time if record else 5.5 }}" oninput="updateRange('screen_time', 'screen_val', ' hrs')">
+                                    <div class="d-flex justify-content-between text-muted" style="font-size: 0.75rem;">
+                                        <span>0 hrs</span>
+                                        <span>Recreational + Work</span>
+                                        <span>18 hrs</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Exercise Days Slider -->
+                            <div class="col-md-6">
+                                <div class="p-3 bg-light rounded-3 border">
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <label for="exercise_days" class="form-label fw-semibold mb-0 small"><i class="bi bi-activity text-success me-1"></i> Exercise Frequency (Days/Week)</label>
+                                        <span class="badge bg-success fs-6" id="exercise_val">{{ record.exercise_days if record else 3 }} days</span>
+                                    </div>
+                                    <input type="range" class="form-range" id="exercise_days" name="exercise_days" min="0" max="7" step="1" value="{{ record.exercise_days if record else 3 }}" oninput="updateRange('exercise_days', 'exercise_val', ' days')">
+                                    <div class="d-flex justify-content-between text-muted" style="font-size: 0.75rem;">
+                                        <span>0 days</span>
+                                        <span>Recommended: 3-5 days</span>
+                                        <span>7 days</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section 3: Mental Wellness & Emotion -->
+                    <div class="mb-4 pt-3 border-top">
+                        <h5 class="fw-bold text-primary mb-3"><i class="bi bi-heart-pulse-fill me-2"></i> 3. Mental Wellness & Mood</h5>
+                        <div class="row g-4">
+                            <!-- Stress Level (1-10) -->
+                            <div class="col-md-6">
+                                <div class="p-3 bg-light rounded-3 border">
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <label for="stress_level" class="form-label fw-semibold mb-0 small"><i class="bi bi-lightning-charge-fill text-danger me-1"></i> Perceived Stress Level (1-10)</label>
+                                        <span class="badge bg-danger fs-6" id="stress_val">Level {{ record.stress_level if record else 4 }}</span>
+                                    </div>
+                                    <input type="range" class="form-range" id="stress_level" name="stress_level" min="1" max="10" step="1" value="{{ record.stress_level if record else 4 }}" oninput="updateStressBadge('stress_level', 'stress_val')">
+                                    <div class="d-flex justify-content-between text-muted" style="font-size: 0.75rem;">
+                                        <span>1 (Very Low)</span>
+                                        <span>5 (Moderate)</span>
+                                        <span>10 (Extreme)</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Dominant Mood Selection -->
+                            <div class="col-md-6">
+                                <div class="p-3 bg-light rounded-3 border">
+                                    <label for="mood" class="form-label fw-semibold small mb-2"><i class="bi bi-emoji-smile text-primary me-1"></i> Dominant Mood Today</label>
+                                    <select class="form-select" id="mood" name="mood" required>
+                                        <option value="Happy" {% if record and record.mood == 'Happy' %}selected{% endif %}>😊 Happy / Positive</option>
+                                        <option value="Calm" {% if record and record.mood == 'Calm' %}selected{% endif %}>😌 Calm / Relaxed</option>
+                                        <option value="Neutral" {% if record and record.mood == 'Neutral' %}selected{% endif %}>😐 Neutral / Steady</option>
+                                        <option value="Anxious" {% if record and record.mood == 'Anxious' %}selected{% endif %}>😰 Anxious / Nervous</option>
+                                        <option value="Stressed" {% if record and record.mood == 'Stressed' %}selected{% endif %}>😫 Stressed / Overwhelmed</option>
+                                        <option value="Sad" {% if record and record.mood == 'Sad' %}selected{% endif %}>😔 Low / Demotivated</option>
+                                    </select>
+                                    <div class="text-muted mt-2" style="font-size: 0.75rem;">Select the emotion that best matches your general feeling.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section 4: Academic Performance -->
+                    <div class="mb-4 pt-3 border-top">
+                        <h5 class="fw-bold text-primary mb-3"><i class="bi bi-mortarboard me-2"></i> 4. Academic Performance</h5>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="academic_performance" class="form-label fw-semibold small">Current Cumulative GPA (out of 10.0)</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light"><i class="bi bi-award text-muted"></i></span>
+                                    <input type="number" class="form-control" id="academic_performance" name="academic_performance" min="0.0" max="10.0" step="0.01" value="{{ record.academic_performance if record else 8.5 }}" required>
+                                </div>
+                                <div class="form-text">Scale: 0.00 to 10.00</div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="attendance" class="form-label fw-semibold small">Class Attendance Rate (%)</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light"><i class="bi bi-percent text-muted"></i></span>
+                                    <input type="number" class="form-control" id="attendance" name="attendance" min="0.0" max="100.0" step="0.5" value="{{ record.attendance if record else 90.0 }}" required>
+                                </div>
+                                <div class="form-text">e.g. 85.0%</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Submit Actions -->
+                    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 pt-3 border-top">
+                        <a href="{{ url_for('personal.dashboard') }}" class="btn btn-outline-secondary">
+                            <i class="bi bi-arrow-left me-1"></i> Cancel / View Dashboard
+                        </a>
+                        <button type="submit" class="btn btn-primary-custom px-4 py-2" id="btn-submit-survey">
+                            <i class="bi bi-check-circle-fill me-1"></i> Save Wellness Survey & View Analytics
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function updateRange(sliderId, labelId, suffix) {
+    const val = document.getElementById(sliderId).value;
+    document.getElementById(labelId).innerText = val + suffix;
+}
+
+function updateStressBadge(sliderId, labelId) {
+    const val = parseInt(document.getElementById(sliderId).value);
+    const badge = document.getElementById(labelId);
+    badge.innerText = 'Level ' + val;
+    if (val <= 3) {
+        badge.className = 'badge bg-success fs-6';
+    } else if (val <= 6) {
+        badge.className = 'badge bg-warning text-dark fs-6';
+    } else {
+        badge.className = 'badge bg-danger fs-6';
+    }
+}
+</script>
+{% endblock %}

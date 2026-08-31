@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+
+{% block title %}Register Student | Student Mental Wellness Dashboard{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="custom-card p-4 p-md-5 shadow">
+                <div class="text-center mb-4">
+                    <div class="brand-icon-wrapper mb-3" style="width: 48px; height: 48px;">
+                        <i class="bi bi-person-plus-fill fs-4"></i>
+                    </div>
+                    <h3 class="fw-bold text-dark mb-1">Student Registration</h3>
+                    <p class="text-muted small">Create your student profile to track wellness and lifestyle analytics</p>
+                </div>
+
+                <form method="POST" action="{{ url_for('auth.register') }}" id="register-form">
+                    <div class="row g-3">
+                        <div class="col-md-12">
+                            <label for="name" class="form-label fw-semibold small">Full Name <span class="text-danger">*</span></label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-end-0"><i class="bi bi-person text-muted"></i></span>
+                                <input type="text" class="form-control border-start-0 ps-0" id="name" name="name" value="{{ name or '' }}" placeholder="Alice Smith" required autofocus>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="student_id" class="form-label fw-semibold small">Student ID / Roll No.</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-end-0"><i class="bi bi-card-text text-muted"></i></span>
+                                <input type="text" class="form-control border-start-0 ps-0" id="student_id" name="student_id" value="{{ student_id or '' }}" placeholder="STU-2026-101">
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="email" class="form-label fw-semibold small">University Email <span class="text-danger">*</span></label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-end-0"><i class="bi bi-envelope text-muted"></i></span>
+                                <input type="email" class="form-control border-start-0 ps-0" id="email" name="email" value="{{ email or '' }}" placeholder="alice@student.edu" required>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="department" class="form-label fw-semibold small">Department / Major</label>
+                            <select class="form-select" id="department" name="department">
+                                <option value="Computer Science" {% if department == 'Computer Science' %}selected{% endif %}>Computer Science</option>
+                                <option value="Data Science" {% if department == 'Data Science' %}selected{% endif %}>Data Science</option>
+                                <option value="Electrical Engineering" {% if department == 'Electrical Engineering' %}selected{% endif %}>Electrical Engineering</option>
+                                <option value="Mechanical Engineering" {% if department == 'Mechanical Engineering' %}selected{% endif %}>Mechanical Engineering</option>
+                                <option value="Business Analytics" {% if department == 'Business Analytics' %}selected{% endif %}>Business Analytics</option>
+                                <option value="Biotechnology" {% if department == 'Biotechnology' %}selected{% endif %}>Biotechnology</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="academic_year" class="form-label fw-semibold small">Academic Year</label>
+                            <select class="form-select" id="academic_year" name="academic_year">
+                                <option value="1st Year" {% if academic_year == '1st Year' %}selected{% endif %}>1st Year</option>
+                                <option value="2nd Year" {% if academic_year == '2nd Year' %}selected{% endif %}>2nd Year</option>
+                                <option value="3rd Year" {% if academic_year == '3rd Year' %}selected{% endif %}>3rd Year</option>
+                                <option value="4th Year" {% if academic_year == '4th Year' %}selected{% endif %}>4th Year</option>
+                                <option value="Graduate" {% if academic_year == 'Graduate' %}selected{% endif %}>Graduate</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="password" class="form-label fw-semibold small">Password <span class="text-danger">*</span></label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-end-0"><i class="bi bi-lock text-muted"></i></span>
+                                <input type="password" class="form-control border-start-0 ps-0" id="password" name="password" placeholder="Min. 6 chars" required minlength="6">
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="confirm_password" class="form-label fw-semibold small">Confirm Password <span class="text-danger">*</span></label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-end-0"><i class="bi bi-shield-check text-muted"></i></span>
+                                <input type="password" class="form-control border-start-0 ps-0" id="confirm_password" name="confirm_password" placeholder="Re-type password" required minlength="6">
+                            </div>
+                        </div>
+
+                        <div class="col-12 mt-4">
+                            <button type="submit" class="btn btn-primary-custom w-100 py-2" id="btn-submit-register">
+                                <i class="bi bi-check2-circle me-1"></i> Complete Registration & Start Survey
+                            </button>
+                        </div>
+                    </div>
+                </form>
+
+                <hr class="my-4 text-muted">
+
+                <div class="text-center">
+                    <p class="text-muted small mb-0">Already registered? <a href="{{ url_for('auth.login') }}" class="text-primary fw-semibold text-decoration-none">Sign in here</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

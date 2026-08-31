@@ -1,0 +1,251 @@
+Student_ID,Age,Gender,Department,Academic_Year,Sleep_Hours,Study_Hours,Screen_Time,Exercise_Days,Stress_Level,Mood,Academic_Performance,Attendance
+STU-1000,24,Male,Mechanical Engineering,4th Year,7.1,5.4,7.2,2,4,Neutral,7.03,74.6
+STU-1001,21,Male,Data Science,3rd Year,5.4,5.5,9.4,1,8,Anxious,7.24,74.1
+STU-1002,22,Female,Computer Science,3rd Year,5.2,6.7,7.6,4,4,Neutral,7.94,87.1
+STU-1003,24,Non-Binary,Biotechnology,4th Year,9.1,5.8,7.2,0,8,Stressed,7.8,83.7
+STU-1004,20,Female,Business Analytics,2nd Year,7.0,5.7,3.1,5,4,Calm,7.65,78.2
+STU-1005,22,Non-Binary,Mechanical Engineering,1st Year,6.9,6.3,4.6,2,5,Calm,8.2,76.2
+STU-1006,22,Female,Computer Science,1st Year,6.7,5.9,8.6,3,5,Neutral,7.03,88.3
+STU-1007,24,Female,Business Analytics,3rd Year,7.7,6.5,7.6,3,4,Happy,7.94,73.7
+STU-1008,19,Female,Computer Science,3rd Year,9.8,6.8,7.9,4,3,Calm,8.11,80.0
+STU-1009,20,Male,Electrical Engineering,3rd Year,7.4,7.8,7.8,3,4,Neutral,8.64,86.3
+STU-1010,24,Male,Computer Science,1st Year,6.1,3.8,9.1,3,7,Anxious,5.84,85.4
+STU-1011,20,Male,Biotechnology,1st Year,6.6,5.9,6.0,0,5,Neutral,7.47,82.9
+STU-1012,20,Female,Computer Science,1st Year,8.1,4.3,6.7,2,6,Calm,7.25,79.9
+STU-1013,22,Male,Computer Science,2nd Year,6.1,3.5,4.4,1,8,Stressed,6.02,72.9
+STU-1014,21,Male,Biotechnology,3rd Year,7.8,3.8,3.9,3,3,Calm,6.9,79.2
+STU-1015,20,Female,Mechanical Engineering,2nd Year,4.0,5.9,3.2,2,6,Neutral,7.01,81.5
+STU-1016,23,Female,Computer Science,2nd Year,6.5,5.8,4.7,3,5,Happy,7.81,72.8
+STU-1017,22,Female,Biotechnology,4th Year,7.6,5.7,9.6,0,8,Stressed,6.91,84.5
+STU-1018,19,Male,Business Analytics,2nd Year,8.3,4.6,3.4,0,4,Calm,7.05,83.0
+STU-1019,21,Female,Electrical Engineering,2nd Year,5.8,5.0,5.9,3,4,Happy,7.6,83.0
+STU-1020,23,Non-Binary,Electrical Engineering,3rd Year,5.0,6.5,3.9,0,4,Calm,7.4,82.5
+STU-1021,23,Female,Computer Science,2nd Year,6.5,2.3,5.3,0,5,Neutral,6.0,68.3
+STU-1022,19,Male,Mechanical Engineering,3rd Year,5.4,5.0,6.8,0,6,Calm,7.22,67.5
+STU-1023,21,Male,Mechanical Engineering,4th Year,6.6,5.2,5.1,5,7,Anxious,6.9,80.2
+STU-1024,22,Female,Business Analytics,4th Year,6.8,6.4,8.7,3,8,Stressed,7.84,87.5
+STU-1025,18,Male,Computer Science,1st Year,5.2,2.6,9.6,2,6,Calm,5.87,78.7
+STU-1026,21,Male,Electrical Engineering,4th Year,7.8,7.7,2.0,1,3,Happy,8.33,89.0
+STU-1027,19,Male,Mechanical Engineering,2nd Year,6.6,5.4,5.1,1,5,Neutral,7.7,79.5
+STU-1028,23,Female,Computer Science,1st Year,8.1,5.5,6.6,3,6,Calm,7.4,85.5
+STU-1029,22,Female,Mechanical Engineering,2nd Year,4.6,4.3,8.8,3,7,Anxious,6.81,82.1
+STU-1030,21,Male,Biotechnology,4th Year,5.6,6.0,5.6,1,5,Neutral,7.33,79.1
+STU-1031,18,Male,Mechanical Engineering,2nd Year,7.4,5.1,6.5,1,5,Neutral,8.13,82.6
+STU-1032,18,Female,Electrical Engineering,2nd Year,5.8,7.2,4.2,0,5,Neutral,8.4,81.2
+STU-1033,20,Female,Data Science,3rd Year,6.6,2.4,3.4,3,5,Neutral,5.83,76.0
+STU-1034,20,Male,Business Analytics,1st Year,6.8,5.3,9.4,3,5,Happy,7.52,73.2
+STU-1035,24,Female,Business Analytics,1st Year,7.0,5.7,2.9,1,4,Neutral,7.23,74.4
+STU-1036,19,Male,Electrical Engineering,1st Year,6.0,4.7,11.2,0,9,Stressed,6.76,83.6
+STU-1037,21,Male,Mechanical Engineering,1st Year,7.0,4.3,8.0,0,5,Neutral,7.05,82.1
+STU-1038,21,Male,Computer Science,1st Year,5.9,4.3,7.9,6,3,Happy,6.6,80.6
+STU-1039,24,Male,Mechanical Engineering,1st Year,7.6,5.3,7.7,1,5,Neutral,7.86,80.1
+STU-1040,23,Female,Electrical Engineering,3rd Year,6.7,1.7,6.0,3,4,Neutral,6.31,60.0
+STU-1041,23,Male,Business Analytics,1st Year,7.0,6.7,7.3,3,6,Neutral,7.6,82.4
+STU-1042,24,Male,Mechanical Engineering,2nd Year,9.9,4.1,6.1,2,4,Neutral,7.3,79.3
+STU-1043,23,Female,Business Analytics,4th Year,5.5,5.2,7.6,1,6,Happy,7.06,76.8
+STU-1044,20,Female,Computer Science,2nd Year,8.5,5.7,6.4,0,5,Happy,7.86,77.0
+STU-1045,21,Non-Binary,Business Analytics,3rd Year,4.0,4.1,4.6,3,5,Happy,6.46,84.2
+STU-1046,24,Male,Business Analytics,1st Year,4.3,4.8,4.8,3,6,Neutral,5.57,78.3
+STU-1047,21,Female,Data Science,1st Year,5.3,1.3,4.5,3,6,Neutral,5.74,73.1
+STU-1048,18,Non-Binary,Data Science,1st Year,5.4,6.3,8.4,2,5,Neutral,6.85,85.7
+STU-1049,20,Non-Binary,Biotechnology,1st Year,7.0,6.9,5.3,0,5,Neutral,7.77,78.2
+STU-1050,22,Male,Data Science,1st Year,7.1,1.9,2.7,6,4,Neutral,5.79,73.1
+STU-1051,20,Male,Business Analytics,1st Year,6.5,4.3,7.3,3,6,Neutral,6.3,84.1
+STU-1052,24,Female,Electrical Engineering,1st Year,6.6,2.8,9.5,1,8,Stressed,6.74,83.3
+STU-1053,22,Female,Business Analytics,1st Year,7.4,4.7,8.0,6,4,Neutral,7.17,78.5
+STU-1054,18,Male,Electrical Engineering,2nd Year,7.8,6.2,5.3,3,2,Happy,7.84,80.5
+STU-1055,24,Male,Electrical Engineering,1st Year,5.2,6.8,3.3,2,5,Neutral,7.75,84.3
+STU-1056,19,Male,Data Science,2nd Year,6.4,7.0,6.2,3,5,Calm,7.65,84.6
+STU-1057,21,Female,Mechanical Engineering,2nd Year,6.7,7.4,6.2,4,6,Happy,8.73,91.2
+STU-1058,18,Male,Computer Science,3rd Year,7.4,4.6,4.6,3,6,Neutral,6.99,73.1
+STU-1059,21,Male,Data Science,1st Year,5.9,2.9,7.6,0,7,Anxious,6.4,73.0
+STU-1060,23,Male,Data Science,3rd Year,6.7,4.8,10.2,1,7,Anxious,7.37,73.0
+STU-1061,19,Male,Mechanical Engineering,3rd Year,6.8,6.1,6.9,5,4,Neutral,8.29,76.4
+STU-1062,19,Male,Computer Science,1st Year,6.0,2.8,6.8,1,4,Neutral,6.18,76.0
+STU-1063,18,Male,Business Analytics,4th Year,5.9,8.0,4.6,2,5,Neutral,7.88,89.6
+STU-1064,19,Female,Biotechnology,4th Year,6.9,6.6,9.3,2,7,Anxious,8.1,79.3
+STU-1065,22,Male,Biotechnology,1st Year,6.6,4.6,6.3,2,6,Neutral,7.31,82.0
+STU-1066,19,Non-Binary,Business Analytics,1st Year,7.4,3.7,5.3,3,5,Neutral,7.32,81.7
+STU-1067,21,Female,Data Science,4th Year,5.5,3.8,6.6,5,5,Neutral,6.09,86.0
+STU-1068,21,Female,Computer Science,3rd Year,6.4,5.1,7.4,1,6,Neutral,7.73,79.6
+STU-1069,24,Male,Data Science,1st Year,6.5,4.6,6.8,0,6,Neutral,6.66,74.9
+STU-1070,21,Female,Electrical Engineering,1st Year,7.8,6.7,8.9,1,5,Calm,7.99,77.7
+STU-1071,24,Non-Binary,Data Science,2nd Year,5.7,4.4,7.3,4,5,Happy,6.8,72.2
+STU-1072,21,Female,Data Science,2nd Year,7.1,5.9,5.9,3,5,Neutral,7.2,87.2
+STU-1073,22,Female,Business Analytics,3rd Year,7.1,4.9,7.3,1,6,Neutral,6.59,71.2
+STU-1074,24,Male,Business Analytics,2nd Year,8.8,5.5,7.5,4,4,Calm,7.06,86.2
+STU-1075,20,Female,Business Analytics,2nd Year,5.6,4.6,3.9,4,3,Happy,7.12,73.8
+STU-1076,23,Female,Biotechnology,3rd Year,6.0,6.3,8.8,4,5,Calm,6.91,78.4
+STU-1077,18,Male,Electrical Engineering,1st Year,5.7,6.3,5.9,5,5,Neutral,7.02,81.1
+STU-1078,21,Male,Business Analytics,1st Year,4.8,5.8,5.9,1,6,Happy,7.01,77.2
+STU-1079,19,Female,Computer Science,3rd Year,8.9,6.1,8.0,3,5,Neutral,6.83,86.1
+STU-1080,21,Male,Biotechnology,4th Year,5.3,3.3,8.0,2,7,Anxious,6.6,84.3
+STU-1081,19,Male,Mechanical Engineering,2nd Year,5.8,5.6,5.1,4,5,Calm,6.3,77.0
+STU-1082,23,Male,Computer Science,2nd Year,8.4,7.2,8.1,3,5,Neutral,8.13,81.7
+STU-1083,23,Female,Computer Science,1st Year,4.7,5.9,5.4,3,6,Calm,7.12,80.2
+STU-1084,23,Male,Business Analytics,2nd Year,7.7,3.1,10.1,3,7,Anxious,6.8,77.5
+STU-1085,19,Non-Binary,Mechanical Engineering,2nd Year,5.1,4.9,4.8,1,7,Stressed,6.76,78.0
+STU-1086,21,Male,Mechanical Engineering,1st Year,8.3,5.7,7.0,2,3,Happy,8.64,87.5
+STU-1087,23,Male,Biotechnology,1st Year,4.2,3.6,4.9,6,5,Calm,6.47,81.7
+STU-1088,22,Female,Mechanical Engineering,2nd Year,4.7,2.6,10.9,5,7,Neutral,6.4,67.8
+STU-1089,24,Female,Electrical Engineering,1st Year,6.1,4.4,4.0,0,5,Calm,6.63,80.3
+STU-1090,19,Male,Business Analytics,2nd Year,8.0,3.7,7.5,1,7,Neutral,6.87,83.7
+STU-1091,19,Male,Mechanical Engineering,1st Year,6.8,5.0,5.0,0,5,Neutral,7.84,76.5
+STU-1092,21,Male,Biotechnology,2nd Year,6.4,2.1,5.8,3,4,Happy,6.22,71.1
+STU-1093,19,Female,Electrical Engineering,1st Year,8.4,6.0,7.4,4,5,Neutral,7.86,78.6
+STU-1094,19,Male,Data Science,4th Year,9.4,3.9,8.9,1,5,Happy,7.65,74.0
+STU-1095,23,Male,Data Science,3rd Year,7.6,6.8,9.7,2,6,Happy,7.54,74.6
+STU-1096,21,Male,Electrical Engineering,3rd Year,6.1,4.5,3.4,4,6,Calm,6.01,71.3
+STU-1097,23,Female,Biotechnology,3rd Year,6.3,5.0,7.0,3,6,Happy,7.17,79.4
+STU-1098,24,Non-Binary,Electrical Engineering,2nd Year,5.3,4.7,9.4,2,6,Neutral,7.21,85.9
+STU-1099,24,Female,Business Analytics,1st Year,6.9,3.8,3.1,2,2,Happy,6.55,73.3
+STU-1100,23,Female,Business Analytics,2nd Year,4.8,9.5,7.1,2,6,Neutral,8.55,85.7
+STU-1101,24,Male,Data Science,3rd Year,7.5,4.1,6.5,1,7,Stressed,7.15,85.5
+STU-1102,21,Male,Mechanical Engineering,3rd Year,9.2,6.8,7.3,2,4,Calm,7.33,77.4
+STU-1103,18,Male,Biotechnology,2nd Year,7.7,3.0,5.0,3,1,Happy,6.66,66.3
+STU-1104,23,Female,Data Science,1st Year,6.2,5.7,3.6,4,4,Neutral,7.28,76.4
+STU-1105,22,Male,Mechanical Engineering,2nd Year,7.4,5.9,2.7,3,5,Neutral,7.53,77.7
+STU-1106,22,Male,Mechanical Engineering,2nd Year,8.7,5.0,8.5,3,5,Happy,7.21,70.3
+STU-1107,19,Non-Binary,Business Analytics,3rd Year,8.7,4.0,8.7,1,4,Neutral,6.95,76.2
+STU-1108,24,Female,Computer Science,3rd Year,5.6,4.5,7.1,2,5,Neutral,7.55,82.6
+STU-1109,22,Female,Computer Science,2nd Year,7.4,4.3,5.4,0,4,Calm,7.12,71.0
+STU-1110,19,Female,Electrical Engineering,4th Year,6.6,9.3,3.3,1,4,Calm,8.37,88.9
+STU-1111,18,Female,Business Analytics,3rd Year,7.8,5.0,7.6,3,2,Happy,7.59,81.0
+STU-1112,21,Male,Mechanical Engineering,1st Year,7.3,5.9,4.3,6,4,Neutral,7.88,80.6
+STU-1113,21,Female,Biotechnology,1st Year,4.0,8.2,5.1,0,8,Anxious,7.6,87.0
+STU-1114,21,Female,Computer Science,1st Year,6.4,3.4,5.3,2,3,Calm,6.73,76.5
+STU-1115,22,Male,Mechanical Engineering,1st Year,7.0,5.1,6.1,4,6,Neutral,6.94,75.2
+STU-1116,18,Male,Computer Science,1st Year,5.1,4.5,5.0,1,6,Neutral,6.46,85.4
+STU-1117,22,Female,Computer Science,1st Year,7.5,4.8,6.6,2,6,Neutral,6.94,84.8
+STU-1118,24,Female,Computer Science,2nd Year,5.0,4.7,5.3,3,6,Calm,6.91,84.3
+STU-1119,22,Male,Biotechnology,1st Year,5.8,3.7,7.9,3,6,Neutral,6.18,81.2
+STU-1120,18,Female,Business Analytics,4th Year,8.4,5.4,8.6,1,6,Neutral,7.67,72.0
+STU-1121,18,Female,Biotechnology,1st Year,5.7,3.1,6.7,2,5,Neutral,7.01,79.5
+STU-1122,24,Female,Data Science,2nd Year,7.5,6.8,7.4,3,6,Neutral,7.95,86.2
+STU-1123,18,Female,Mechanical Engineering,2nd Year,4.7,6.1,10.7,2,6,Happy,7.03,73.7
+STU-1124,18,Male,Business Analytics,4th Year,9.3,4.1,4.2,0,3,Calm,6.95,75.9
+STU-1125,21,Female,Business Analytics,1st Year,6.4,4.2,4.0,3,5,Neutral,7.54,78.6
+STU-1126,24,Male,Business Analytics,2nd Year,6.9,5.5,7.9,0,5,Neutral,6.93,88.4
+STU-1127,20,Male,Business Analytics,4th Year,7.0,3.6,10.4,3,7,Stressed,6.98,79.5
+STU-1128,20,Female,Biotechnology,4th Year,7.5,8.3,6.0,1,7,Anxious,8.48,81.9
+STU-1129,18,Female,Business Analytics,4th Year,5.0,5.6,10.0,5,8,Anxious,6.81,88.8
+STU-1130,20,Female,Electrical Engineering,1st Year,6.8,5.7,6.7,2,3,Happy,7.5,80.8
+STU-1131,20,Male,Mechanical Engineering,1st Year,6.0,6.2,5.1,1,5,Neutral,6.75,80.4
+STU-1132,18,Female,Business Analytics,3rd Year,4.8,4.0,4.5,0,7,Stressed,6.57,75.2
+STU-1133,20,Female,Mechanical Engineering,4th Year,8.0,7.0,7.8,1,4,Calm,8.37,75.3
+STU-1134,22,Male,Electrical Engineering,3rd Year,6.4,5.2,4.7,4,5,Happy,6.79,78.9
+STU-1135,19,Female,Electrical Engineering,3rd Year,7.1,6.7,6.7,6,5,Happy,7.75,85.2
+STU-1136,24,Female,Mechanical Engineering,1st Year,7.0,4.6,9.7,2,5,Neutral,7.14,76.2
+STU-1137,19,Female,Computer Science,3rd Year,6.4,7.4,5.9,2,6,Neutral,8.08,86.4
+STU-1138,18,Female,Data Science,1st Year,9.2,5.7,9.1,3,5,Happy,7.81,76.2
+STU-1139,21,Male,Computer Science,2nd Year,6.7,8.9,4.1,4,5,Calm,7.8,86.9
+STU-1140,24,Female,Computer Science,2nd Year,4.9,4.3,5.4,2,5,Neutral,6.5,79.0
+STU-1141,18,Male,Biotechnology,2nd Year,6.3,5.4,3.7,2,5,Calm,7.36,80.8
+STU-1142,21,Female,Computer Science,1st Year,7.4,3.1,6.6,2,3,Calm,7.2,66.8
+STU-1143,19,Male,Business Analytics,1st Year,7.4,4.0,8.1,3,2,Happy,6.98,74.6
+STU-1144,18,Female,Biotechnology,3rd Year,5.5,6.1,6.7,0,6,Happy,8.17,89.8
+STU-1145,24,Female,Biotechnology,2nd Year,7.9,7.0,9.0,3,6,Happy,7.19,80.9
+STU-1146,24,Non-Binary,Electrical Engineering,3rd Year,4.7,10.3,5.0,2,6,Calm,8.3,90.7
+STU-1147,23,Male,Computer Science,1st Year,8.2,4.8,7.0,3,4,Neutral,7.41,78.1
+STU-1148,22,Male,Electrical Engineering,2nd Year,5.2,3.3,5.4,0,6,Happy,6.28,83.1
+STU-1149,20,Female,Mechanical Engineering,2nd Year,6.5,6.4,7.2,2,4,Neutral,7.21,88.5
+STU-1150,21,Female,Data Science,1st Year,8.1,3.0,7.5,2,5,Happy,6.95,78.6
+STU-1151,23,Female,Biotechnology,2nd Year,6.9,6.0,7.7,3,6,Neutral,7.62,76.3
+STU-1152,20,Male,Mechanical Engineering,1st Year,7.8,4.1,4.4,0,4,Neutral,7.18,78.8
+STU-1153,20,Female,Mechanical Engineering,1st Year,7.5,5.4,4.7,2,5,Calm,7.59,82.7
+STU-1154,18,Male,Business Analytics,4th Year,8.3,7.0,5.1,2,4,Calm,8.0,79.9
+STU-1155,20,Female,Data Science,2nd Year,8.1,4.8,6.0,2,5,Neutral,6.7,74.2
+STU-1156,22,Non-Binary,Mechanical Engineering,4th Year,6.3,6.7,6.7,3,6,Neutral,7.32,91.3
+STU-1157,24,Female,Mechanical Engineering,1st Year,7.6,6.6,7.9,3,4,Neutral,7.99,81.0
+STU-1158,23,Male,Data Science,3rd Year,5.0,1.6,4.8,4,6,Neutral,5.85,79.6
+STU-1159,20,Female,Data Science,3rd Year,6.7,3.4,3.3,1,4,Neutral,6.79,80.5
+STU-1160,18,Female,Mechanical Engineering,3rd Year,7.8,2.2,10.8,4,6,Happy,6.61,74.9
+STU-1161,22,Male,Data Science,2nd Year,7.0,8.6,4.2,2,4,Happy,8.25,89.2
+STU-1162,19,Female,Mechanical Engineering,2nd Year,7.3,4.8,8.2,0,5,Neutral,7.24,71.6
+STU-1163,24,Female,Mechanical Engineering,2nd Year,6.5,8.2,6.6,0,6,Happy,8.35,87.1
+STU-1164,24,Non-Binary,Business Analytics,4th Year,8.2,2.1,7.0,1,3,Calm,6.63,79.7
+STU-1165,23,Male,Computer Science,4th Year,6.7,4.0,6.5,3,5,Neutral,6.39,80.2
+STU-1166,24,Female,Mechanical Engineering,4th Year,6.2,6.4,5.7,3,3,Calm,7.35,82.9
+STU-1167,20,Female,Electrical Engineering,1st Year,7.9,5.3,7.4,3,6,Calm,7.73,88.2
+STU-1168,18,Female,Biotechnology,3rd Year,5.1,6.0,5.6,2,7,Anxious,7.68,80.3
+STU-1169,24,Male,Computer Science,4th Year,7.4,2.7,8.8,2,5,Happy,7.04,70.8
+STU-1170,24,Female,Computer Science,1st Year,5.5,7.5,7.6,0,7,Stressed,7.76,85.3
+STU-1171,19,Female,Computer Science,1st Year,8.3,6.4,7.7,1,6,Happy,7.33,85.9
+STU-1172,19,Female,Business Analytics,3rd Year,6.5,5.7,5.5,2,6,Happy,7.32,72.0
+STU-1173,21,Female,Mechanical Engineering,3rd Year,7.0,3.8,6.0,0,6,Calm,7.41,77.8
+STU-1174,22,Male,Business Analytics,4th Year,7.3,5.6,4.1,1,5,Happy,7.73,84.4
+STU-1175,20,Female,Mechanical Engineering,1st Year,4.5,4.5,5.8,2,5,Neutral,6.63,76.6
+STU-1176,24,Male,Business Analytics,3rd Year,6.0,2.0,4.4,3,5,Neutral,6.39,77.9
+STU-1177,24,Female,Business Analytics,1st Year,8.1,4.9,9.1,6,4,Neutral,6.96,82.0
+STU-1178,18,Female,Biotechnology,1st Year,7.8,4.7,6.6,5,3,Calm,7.16,89.0
+STU-1179,21,Female,Electrical Engineering,1st Year,7.1,6.9,6.8,3,5,Calm,7.44,79.4
+STU-1180,22,Female,Business Analytics,4th Year,5.2,1.0,6.0,2,6,Neutral,5.81,74.4
+STU-1181,21,Male,Biotechnology,3rd Year,7.5,5.4,6.9,3,6,Neutral,7.66,74.8
+STU-1182,23,Male,Data Science,2nd Year,7.7,2.9,11.4,3,6,Neutral,6.54,66.3
+STU-1183,22,Male,Electrical Engineering,2nd Year,6.9,5.6,5.9,0,6,Neutral,7.0,70.1
+STU-1184,24,Male,Business Analytics,4th Year,8.3,5.7,5.2,2,5,Calm,7.66,83.2
+STU-1185,24,Female,Computer Science,2nd Year,6.0,4.8,7.6,4,9,Stressed,6.52,79.5
+STU-1186,22,Male,Data Science,4th Year,6.2,6.5,2.0,2,2,Happy,7.53,79.9
+STU-1187,24,Female,Data Science,2nd Year,4.0,2.8,6.6,2,6,Happy,6.15,65.3
+STU-1188,20,Male,Biotechnology,2nd Year,7.9,7.0,5.8,2,6,Calm,7.64,79.9
+STU-1189,22,Female,Data Science,2nd Year,7.2,3.7,4.5,1,4,Calm,6.32,76.2
+STU-1190,21,Female,Electrical Engineering,2nd Year,4.8,2.2,7.5,2,8,Neutral,5.25,76.8
+STU-1191,22,Female,Business Analytics,3rd Year,4.7,4.5,6.6,1,7,Anxious,5.94,77.8
+STU-1192,24,Female,Business Analytics,2nd Year,5.8,1.2,2.9,0,7,Neutral,5.79,71.9
+STU-1193,20,Female,Computer Science,1st Year,7.8,5.5,5.2,0,3,Calm,7.75,78.2
+STU-1194,20,Female,Biotechnology,4th Year,6.4,4.5,2.0,4,5,Happy,7.04,86.6
+STU-1195,23,Non-Binary,Computer Science,2nd Year,5.8,7.2,7.1,1,8,Anxious,7.77,78.7
+STU-1196,21,Female,Data Science,2nd Year,5.6,6.2,7.1,2,5,Calm,7.9,78.1
+STU-1197,19,Female,Computer Science,4th Year,5.5,2.5,4.9,1,6,Neutral,5.91,71.0
+STU-1198,19,Male,Electrical Engineering,3rd Year,4.5,3.5,7.6,5,5,Happy,6.56,78.4
+STU-1199,22,Male,Business Analytics,1st Year,5.4,5.9,3.9,1,5,Neutral,6.67,75.8
+STU-1200,23,Female,Data Science,4th Year,5.5,6.5,4.6,2,5,Calm,8.06,83.0
+STU-1201,18,Female,Computer Science,3rd Year,7.6,7.2,7.3,4,2,Calm,7.79,84.7
+STU-1202,22,Male,Biotechnology,2nd Year,6.6,7.2,5.1,4,5,Neutral,7.61,80.4
+STU-1203,23,Female,Electrical Engineering,1st Year,5.8,4.8,6.4,1,6,Neutral,6.69,80.2
+STU-1204,21,Male,Electrical Engineering,3rd Year,9.6,5.7,5.4,4,5,Neutral,7.25,75.5
+STU-1205,21,Male,Computer Science,3rd Year,6.0,7.3,5.7,2,6,Happy,7.77,78.5
+STU-1206,21,Female,Business Analytics,2nd Year,8.2,4.5,5.8,2,7,Stressed,7.2,78.4
+STU-1207,21,Female,Computer Science,4th Year,8.7,5.7,5.1,0,4,Calm,7.73,72.2
+STU-1208,21,Male,Data Science,3rd Year,4.9,4.4,7.1,0,7,Stressed,5.97,67.0
+STU-1209,23,Male,Computer Science,1st Year,6.9,4.0,5.2,3,4,Calm,7.79,79.5
+STU-1210,23,Male,Electrical Engineering,2nd Year,6.2,5.1,6.5,2,5,Neutral,7.38,84.5
+STU-1211,20,Male,Computer Science,1st Year,6.1,3.8,5.0,2,2,Happy,8.02,74.0
+STU-1212,19,Male,Business Analytics,3rd Year,7.5,4.8,3.4,3,3,Happy,7.1,75.2
+STU-1213,24,Male,Biotechnology,1st Year,6.1,3.1,8.3,3,3,Happy,7.05,79.8
+STU-1214,21,Male,Mechanical Engineering,3rd Year,6.2,4.7,7.5,1,6,Calm,7.27,72.6
+STU-1215,18,Male,Computer Science,3rd Year,6.6,5.8,11.1,3,5,Happy,7.33,73.9
+STU-1216,24,Male,Business Analytics,4th Year,6.4,3.9,4.4,0,4,Happy,7.45,80.1
+STU-1217,23,Male,Business Analytics,2nd Year,5.4,5.0,6.1,3,5,Calm,6.85,79.0
+STU-1218,18,Male,Biotechnology,4th Year,7.8,5.3,6.2,3,4,Happy,7.4,85.0
+STU-1219,18,Male,Electrical Engineering,1st Year,8.1,5.8,8.5,5,5,Neutral,6.28,70.1
+STU-1220,18,Female,Business Analytics,4th Year,7.2,4.8,5.5,0,6,Calm,7.3,71.6
+STU-1221,20,Male,Business Analytics,1st Year,6.3,7.0,4.2,0,4,Calm,7.33,83.5
+STU-1222,23,Male,Business Analytics,2nd Year,6.0,1.2,8.9,1,7,Stressed,5.5,72.7
+STU-1223,18,Male,Business Analytics,3rd Year,6.0,10.3,5.9,1,9,Anxious,8.07,94.9
+STU-1224,21,Male,Data Science,1st Year,9.6,3.4,8.3,1,5,Neutral,6.98,76.4
+STU-1225,22,Male,Data Science,1st Year,7.9,5.7,8.0,5,4,Calm,7.87,81.4
+STU-1226,18,Female,Electrical Engineering,3rd Year,5.8,3.3,6.4,1,5,Calm,6.53,73.3
+STU-1227,20,Female,Computer Science,3rd Year,7.0,6.2,6.2,1,5,Neutral,7.92,89.6
+STU-1228,24,Female,Business Analytics,3rd Year,6.4,5.5,5.7,3,4,Calm,7.91,74.6
+STU-1229,23,Female,Biotechnology,3rd Year,7.5,3.8,6.5,2,5,Calm,6.79,78.2
+STU-1230,20,Female,Computer Science,2nd Year,7.5,6.9,8.2,3,5,Calm,7.74,78.2
+STU-1231,18,Male,Biotechnology,1st Year,8.1,4.7,4.9,0,2,Calm,7.94,81.0
+STU-1232,23,Female,Computer Science,2nd Year,5.8,6.0,6.7,2,6,Happy,7.72,76.0
+STU-1233,22,Male,Electrical Engineering,1st Year,6.9,3.3,4.3,0,6,Neutral,6.91,79.0
+STU-1234,18,Female,Business Analytics,4th Year,4.7,4.9,4.5,0,6,Happy,6.41,79.3
+STU-1235,20,Male,Business Analytics,3rd Year,5.3,8.6,6.4,5,4,Neutral,8.4,95.6
+STU-1236,19,Female,Mechanical Engineering,2nd Year,7.9,6.7,2.6,0,2,Happy,8.21,81.3
+STU-1237,21,Female,Biotechnology,2nd Year,5.7,5.6,10.6,2,5,Calm,7.67,82.4
+STU-1238,24,Male,Computer Science,4th Year,5.8,4.2,4.1,2,6,Neutral,6.5,73.3
+STU-1239,20,Male,Computer Science,1st Year,6.8,5.1,6.4,1,5,Happy,6.59,77.8
+STU-1240,23,Female,Data Science,3rd Year,7.6,5.4,8.8,4,6,Neutral,7.66,80.4
+STU-1241,18,Male,Mechanical Engineering,2nd Year,5.5,5.8,4.8,0,8,Anxious,6.02,73.1
+STU-1242,21,Female,Data Science,3rd Year,4.0,3.1,2.0,3,6,Neutral,5.82,67.7
+STU-1243,18,Female,Data Science,1st Year,5.8,6.2,5.6,6,4,Calm,7.12,84.6
+STU-1244,23,Non-Binary,Data Science,4th Year,8.2,3.0,4.8,2,4,Happy,6.46,73.9
+STU-1245,18,Male,Biotechnology,4th Year,7.2,7.9,2.0,5,2,Happy,8.15,82.4
+STU-1246,19,Female,Biotechnology,3rd Year,8.4,3.6,7.1,0,4,Neutral,7.58,72.2
+STU-1247,21,Male,Electrical Engineering,3rd Year,5.4,5.5,6.9,2,6,Neutral,7.42,76.6
+STU-1248,21,Male,Electrical Engineering,4th Year,4.8,6.8,8.8,1,6,Neutral,7.32,83.5
+STU-1249,23,Male,Data Science,3rd Year,7.4,4.5,4.3,3,1,Happy,7.92,80.1
